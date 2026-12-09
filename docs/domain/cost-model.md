@@ -124,7 +124,7 @@ cost     = energyWh × priceµ€PerKWh / 1000 // massimo 5e6 × 1e7 / 1e3 = 5e1
 - `Material`: famiglia, prezzo €/kg, eventuale tasso guasti override.
 - `EnergyTariff`: prezzo µ€/kWh, data di decorrenza.
 - `Settings`: manodopera, tasso guasti, maggiorazione tempo, prezzo, arrotondamento, IVA.
-- `PrintLine`: stampante, tempo slicer, materiali e grammi, quantità, finitura, extra, override.
+- `PrintLine`: stampante, tempo slicer, materiali e grammi, quantità, finitura, extra con quantità, override.
 - `Quote`: righe, costi di lavoro, extra di lavoro, data, sconti, override di prezzo.
 
 ### 4.2 Risoluzione delle tariffe
@@ -136,7 +136,7 @@ Per ogni riga:
 3. **Potenza media**: profilo della stampante per la famiglia del materiale; fallback al default della stampante. Se manca anche il default, errore.
 4. **Tasso guasti**: override di riga, altrimenti il massimo tra gli override dei materiali della riga, altrimenti il valore globale.
 5. **Manodopera**: tariffa globale; nel preventivo salvato viene congelata.
-6. **Extra**: importi correnti; nel preventivo salvato vengono congelati.
+6. **Extra**: importi correnti del catalogo e quantità impostate sulla riga; nel preventivo salvato entrambi vengono congelati.
 
 ### 4.3 Tempo effettivo
 
@@ -217,10 +217,12 @@ jobLabor  = roundHalfUp((setupSeconds + designSeconds) × laborRateµ€PerHour 
 
 ### 5.5 Extra
 
-- `lineExtras` = somma degli extra di riga, **per unità**. Vengono moltiplicati per la quantità.
-- `jobExtras` = somma degli extra di lavoro, una sola volta.
+- `lineExtras` = somma di `amount × extraQuantity` per gli extra di riga, **per copia**. La quantità (default 1) è quella impostata sulla riga per ogni extra; il risultato viene moltiplicato per la quantità della riga.
+- `jobExtras` = somma degli extra di lavoro, una sola volta. Gli extra di lavoro non hanno quantità.
 - Un extra di tipo `perJob` non può essere attaccato a una riga: la validazione lo impedisce.
 - Un extra personalizzato del preventivo vive solo nel preventivo, non nel catalogo.
+
+**Esempio:** 5 sacchetti da €0,08 su un piatto con quantità 1 → `5 × 0,08 × 1 = €0,40`. Con 3 copie della riga → `5 × 0,08 × 3 = €1,20`.
 
 ### 5.6 Riserva guasti
 
@@ -449,7 +451,7 @@ costo totale
 - `quoteDate`
 - righe con input:
   - nome e ID stampante/materiali;
-  - grammi, tempo slicer, quantità, finitura, extra;
+  - grammi, tempo slicer, quantità, finitura, extra e quantità degli extra;
 - costi di lavoro;
 - impostazioni di prezzo: modalità, ricarico/margine, passo, modo, sconto di riga e del preventivo, IVA;
 - **snapshot completo della configurazione risolta**: `{ config, capturedAt, engineVersion }`, dove `config` contiene stampanti, materiali, extra e impostazioni con le tariffe del momento;
@@ -665,11 +667,13 @@ Ogni caso è un test automatico. I fixture sono condivisi tra documentazione e t
 | G-19 | Sconto riga 10%           | Sconto sulla quota prezzo della riga; prezzo scontato prima dell'arrotondamento            |
 | G-20 | Sconti cumulati           | Sconto riga 10% + sconto preventivo 10%; somma dei due in `discount`                       |
 | G-21 | Sconto fisso oltre prezzo | Importo limitato al prezzo disponibile; prezzo 0, nessun valore negativo                    |
+| G-22 | Quantità extra 5          | 5 sacchetti × prezzo per copia; ×3 copie = costo extra triplo                               |
 
 ### 11.1 Proprietà
 
 - Aumentare grammi non diminuisce il costo del materiale.
 - Aumentare tempo non diminuisce energia e usura.
+- Aumentare la quantità di un extra non diminuisce il costo diretto.
 - Con ricarico ≥ 0, prezzo ≥ costo.
 - Con margine in [0, 100), prezzo ≥ costo.
 - La somma delle quote fisse è esattamente il totale.

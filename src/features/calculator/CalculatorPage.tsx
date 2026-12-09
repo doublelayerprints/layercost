@@ -54,6 +54,7 @@ export function CalculatorPage() {
   const addLineMaterial = useAppStore((state) => state.addLineMaterial)
   const removeLineMaterial = useAppStore((state) => state.removeLineMaterial)
   const toggleLineExtra = useAppStore((state) => state.toggleLineExtra)
+  const updateLineExtraQuantity = useAppStore((state) => state.updateLineExtraQuantity)
   const saveDraft = useAppStore((state) => state.saveDraft)
   const navigate = useNavigate()
   const dateFieldId = useId()
@@ -496,6 +497,9 @@ export function CalculatorPage() {
                         onAddMaterial={() => addLineMaterial(line.id)}
                         onRemoveMaterial={(index) => removeLineMaterial(line.id, index)}
                         onToggleExtra={(extraId) => toggleLineExtra(line.id, extraId)}
+                        onUpdateExtraQuantity={(extraId, quantity) =>
+                          updateLineExtraQuantity(line.id, extraId, quantity)
+                        }
                       />
                     ))}
                   </div>

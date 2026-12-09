@@ -23,6 +23,7 @@ const DOMAIN_ERROR_KEYS: Partial<Record<string, MessageKey>> = {
   INVALID_TIME: 'errors.domain.INVALID_TIME',
   INVALID_TOTAL: 'errors.domain.INVALID_TOTAL',
   INVALID_VAT: 'errors.domain.INVALID_VAT',
+  INVALID_EXTRA_QUANTITY: 'errors.domain.INVALID_EXTRA_QUANTITY',
   EXTRA_NOT_FOUND: 'errors.domain.EXTRA_NOT_FOUND',
   MATERIAL_NOT_FOUND: 'errors.domain.MATERIAL_NOT_FOUND',
   NO_GRAMS: 'errors.domain.NO_GRAMS',

@@ -255,7 +255,8 @@ export const catalogsIt = {
   'extra.unit': 'Unità',
   'extra.unitPerUnit': 'Per pezzo',
   'extra.unitPerJob': 'Per lavoro',
-  'extra.unitPerUnitHint': 'Viene moltiplicato per la quantità della riga.',
+  'extra.unitPerUnitHint':
+    'Viene moltiplicato per la quantità dell’extra e per la quantità della riga.',
   'extra.unitPerJobHint': 'Viene applicato una volta al preventivo.',
   'extra.category': 'Categoria',
   'extra.categoryPlaceholder': 'Imballaggio, spedizione, hardware…',

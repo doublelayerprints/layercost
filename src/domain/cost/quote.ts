@@ -36,7 +36,13 @@ function resolveJobExtras(
       )
     }
     total += extra.amount
-    details.push({ extraId: extra.id, name: extra.name, amount: extra.amount })
+    details.push({
+      extraId: extra.id,
+      name: extra.name,
+      quantity: 1,
+      unitAmount: extra.amount,
+      amount: extra.amount,
+    })
   }
 
   return { total: asMicroEur(total), details }

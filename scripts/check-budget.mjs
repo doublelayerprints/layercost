@@ -63,7 +63,10 @@ const checks = [
     // keys and the two auth-store actions sit in the eager auth bootstrap
     // (measured 241.1 KB). The form page stays lazy; the limit is raised to
     // 243 KB to keep the same margin as before.
-    limit: 243 * KB,
+    // EVO-14 (ADR-0039) adds per-line extra quantities: the quantity field and
+    // subtotal in the line editor plus the `line.*`/error keys (measured
+    // 243.5 KB). Limit raised to 245 KB with the motivation in ADR-0039.
+    limit: 245 * KB,
   },
   {
     label: 'Chunk lazy',

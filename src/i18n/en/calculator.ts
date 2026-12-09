@@ -71,7 +71,11 @@ export const calculatorEn: Record<keyof typeof calculatorIt, string> = {
   'line.gramsAria': 'Material grams {index}',
   'line.removeMaterialAria': 'Remove material {index}',
   'line.removeMaterial': 'Remove material',
-  'line.perUnitExtras': 'Per-piece extras',
+  'line.perUnitExtras': 'Line extras',
+  'line.perUnitExtrasHint':
+    'The quantity is per copy of the line (plate). The cost is multiplied by the line Quantity.',
+  'line.perCopy': 'per copy',
+  'line.extraQuantityAria': 'Quantity of {name}',
   'line.discount': 'Discount on this print',
   'line.discountHint': 'Applies to the whole line, after markup and before the quote discount.',
   'line.discountApplied': 'Discount applied: {amount}',

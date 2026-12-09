@@ -252,7 +252,7 @@ export const catalogsEn: Record<keyof typeof catalogsIt, string> = {
   'extra.unit': 'Unit',
   'extra.unitPerUnit': 'Per piece',
   'extra.unitPerJob': 'Per job',
-  'extra.unitPerUnitHint': 'Multiplied by the line quantity.',
+  'extra.unitPerUnitHint': 'Multiplied by the extra quantity and by the line quantity.',
   'extra.unitPerJobHint': 'Applied once per quote.',
   'extra.category': 'Category',
   'extra.categoryPlaceholder': 'Packaging, shipping, hardware…',

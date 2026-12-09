@@ -102,7 +102,7 @@ export const docsIt = {
   'docs.tariffeExtra.p1':
     'In Tariffe energia inserisci il costo variabile al kWh della bolletta, comprensivo di oneri e IVA, e la data di decorrenza. Non usare il totale della bolletta diviso i kWh: i costi fissi non cambiano se stampi un pezzo in più. Ogni preventivo conserva la tariffa usata nel suo snapshot.',
   'docs.tariffeExtra.p2':
-    'In Extra aggiungi ciò che si somma alla stampa. Un extra “per pezzo” viene moltiplicato per la quantità della riga; un extra “per lavoro” viene applicato una volta al preventivo, come la spedizione. Puoi archiviare un extra senza cancellarlo.',
+    'In Extra aggiungi ciò che si somma alla stampa. Un extra “per pezzo” ha una quantità per ogni copia della riga e viene moltiplicato per la quantità della riga; un extra “per lavoro” viene applicato una volta al preventivo, come la spedizione. Puoi archiviare un extra senza cancellarlo.',
   'docs.tariffeExtra.stepsTitle': 'Esempi',
   'docs.tariffeExtra.step1': 'Sacchetto zip o scatola: per pezzo.',
   'docs.tariffeExtra.step2': 'Etichetta, calamita o vite: per pezzo.',

@@ -124,6 +124,7 @@ Un extra `perJob` non può essere attaccato a una riga; un extra `perUnit` non p
 | `quantity`                | number                                                   | ≥ 1                                     |
 | `finishingSecondsPerUnit` | `Seconds`                                                |                                         |
 | `extraIds`                | string[]                                                 | Extra `perUnit`                         |
+| `extraQuantities`         | `Record<string, number>?`                                | Quantità per copia, default 1           |
 | `overrides`               | `{ powerOverrideW?, energyOverrideWh?, failureRateBp? }` |                                         |
 | `discount`                | `DiscountRule?`                                          | Sconto sulla riga, dopo il ricarico     |
 | `color`                   | string?                                                  | Filamento `#rrggbb`, solo presentazione |
@@ -138,6 +139,8 @@ type DiscountRule =
 ```
 
 Un importo fisso di riga si applica al totale della riga, non a ogni pezzo. Lo sconto è commerciale: non entra nel costo, nello snapshot economico o nella riserva guasti.
+
+> **Quantità degli extra (EVO-14, ADR-0039):** `extraQuantities` è opzionale e associa l'ID di un extra `perUnit` alla quantità per ogni copia della riga. Un ID assente vale 1, quindi le righe esistenti non cambiano. Il costo dell'extra è `amount × extraQuantity` per copia, poi moltiplicato per `quantity`. Gli extra `perJob` non hanno quantità. Lo schema resta **v4**.
 
 > **Import `.3mf` (T5.3.3):** il mapping produce solo `PrintLine` esistenti. Ogni piatto selezionato diventa una riga con `quantity: 1`, `finishingSecondsPerUnit: 0`, `extraIds: []` e `overrides: {}`. `timeSeconds` è il `prediction` dello slicer; i grammi sono la somma dei filamenti mappati sullo stesso materiale, in centigrammi. Nessun campo `source` e nessun supplemento AMS/ACE.
 >
@@ -197,7 +200,7 @@ La copia completa rende il preventivo indipendente dalle modifiche future. Il ri
 - dettagli di setup/design ed extra;
 - `engineVersion`, `quoteDate`.
 
-`LineResult` contiene i componenti (`material`, `energy`, `depreciation`, `maintenance`, `labor`, `extras`, `failure`), i costi diretti, la quota fissa, il costo pieno, lo sconto di riga applicato (`discount`), il prezzo allocato e i dettagli materiali/extra.
+`LineResult` contiene i componenti (`material`, `energy`, `depreciation`, `maintenance`, `labor`, `extras`, `failure`), i costi diretti, la quota fissa, il costo pieno, lo sconto di riga applicato (`discount`), il prezzo allocato e i dettagli materiali/extra. I dettagli degli extra espongono `quantity`, `unitAmount` e `amount` (contributo per copia); gli extra di lavoro usano `quantity: 1`.
 
 ---
 

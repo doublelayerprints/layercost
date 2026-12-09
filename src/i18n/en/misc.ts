@@ -142,6 +142,7 @@ export const miscEn: Record<keyof typeof miscIt, string> = {
   'errors.domain.INVALID_TIME': 'Enter the print time.',
   'errors.domain.INVALID_TOTAL': 'The total to allocate is not valid.',
   'errors.domain.INVALID_VAT': 'The VAT rate is not valid.',
+  'errors.domain.INVALID_EXTRA_QUANTITY': 'An extra quantity must be an integer of at least 1.',
   'errors.domain.EXTRA_NOT_FOUND': 'A selected extra no longer exists.',
   'errors.domain.MATERIAL_NOT_FOUND': 'A selected material no longer exists.',
   'errors.domain.NO_GRAMS': 'Enter at least one gram of material.',

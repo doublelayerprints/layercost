@@ -27,6 +27,7 @@ interface LineEditorProps {
   onAddMaterial: () => void
   onRemoveMaterial: (index: number) => void
   onToggleExtra: (extraId: string) => void
+  onUpdateExtraQuantity: (extraId: string, quantity: number) => void
 }
 
 export function LineEditor({
@@ -42,6 +43,7 @@ export function LineEditor({
   onAddMaterial,
   onRemoveMaterial,
   onToggleExtra,
+  onUpdateExtraQuantity,
 }: LineEditorProps) {
   const { t } = useI18n()
   const format = useFormat()
@@ -269,21 +271,57 @@ export function LineEditor({
         {perUnitExtras.length > 0 ? (
           <div className="mt-5">
             <h3 className="text-sm font-semibold text-ink">{t('line.perUnitExtras')}</h3>
-            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2.5">
-              {perUnitExtras.map((extra) => (
-                <label key={extra.id} className="flex min-h-6 items-center gap-2 text-sm text-ink">
-                  <input
-                    type="checkbox"
-                    checked={line.extraIds.includes(extra.id)}
-                    onChange={() => onToggleExtra(extra.id)}
-                    className="h-4 w-4 rounded border-control accent-data"
-                  />
-                  <span>{extra.name}</span>
-                  <span className="text-sm tabular-nums text-muted">
-                    {format.currency(extra.amount)}
-                  </span>
-                </label>
-              ))}
+            <p className="mt-0.5 max-w-xl text-sm leading-snug text-muted">
+              {t('line.perUnitExtrasHint')}
+            </p>
+            <div className="mt-3 space-y-2">
+              {perUnitExtras.map((extra) => {
+                const selected = line.extraIds.includes(extra.id)
+                const quantity = line.extraQuantities?.[extra.id] ?? 1
+                return (
+                  <div
+                    key={extra.id}
+                    className="flex flex-col gap-2 rounded-control border border-line px-3 py-2 sm:flex-row sm:items-center sm:gap-x-3"
+                  >
+                    <label className="flex min-h-11 min-w-0 items-center gap-2 text-sm text-ink sm:min-h-6 sm:flex-1">
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => onToggleExtra(extra.id)}
+                        className="h-4 w-4 rounded border-control accent-data"
+                      />
+                      <span className="min-w-0">
+                        <span className="block truncate">{extra.name}</span>
+                        <span className="block text-xs tabular-nums text-muted">
+                          {format.currency(extra.amount)} {t('line.perCopy')}
+                        </span>
+                      </span>
+                    </label>
+                    <div className="flex items-center justify-end gap-2">
+                      <NumberField
+                        label={undefined}
+                        value={quantity}
+                        onChange={(value) =>
+                          onUpdateExtraQuantity(extra.id, Math.max(1, Math.round(value)))
+                        }
+                        min={1}
+                        max={10000}
+                        decimals={0}
+                        suffix={t('line.unitPieces')}
+                        ariaLabel={t('line.extraQuantityAria', { name: extra.name })}
+                        disabled={!selected}
+                        className="w-24"
+                      />
+                      <span
+                        className="w-20 text-right text-sm font-medium tabular-nums text-ink"
+                        aria-live="polite"
+                      >
+                        {selected ? format.currency(extra.amount * quantity) : '—'}
+                      </span>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </div>
         ) : null}
