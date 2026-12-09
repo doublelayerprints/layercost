@@ -1491,3 +1491,17 @@ utente: `recovery_sent_at` valorizzato, token emesso ed **email ricevuta in case
 - [x] **T13.13 finding 4 gestito senza CAPTCHA**: decisione dell'owner. Con la conferma email l'account nasce solo se la mail parte (invio nella stessa transazione); contro gli indirizzi reali mai confermati c'è la migrazione `20261106160000_cleanup_unconfirmed_users.sql`: `delete_unconfirmed_users(grace, limit, dry_run)` + job `pg_cron` `layercost-cleanup-unconfirmed` alle 03:41 UTC, 48 ore di grazia, mai chi ha fatto accesso o ha lasciato tracce. +12 pgTAP (176). **Non adottati:** rate limit più stretto e blocco domini usa-e-getta.
 - [x] **T13.14 audit log**: decisione dell'owner di procedere senza. `audit_log_disable_postgres` resta `true` e non è scrivibile via API; documentato come limite.
 - [ ] **T13.11 monitoraggio post-deploy**: controllare che le registrazioni reali ricevano la conferma e che nessun account esistente sia rimasto bloccato. **Nota importante:** gli account creati *prima* di questo cambio hanno già `email_confirmed_at` valorizzato e continuano ad accedere; solo le nuove registrazioni richiedono il link.
+
+## EVO-14 — Quantità degli extra fisici per riga
+
+**Data:** 09/12/2026 · **ADR:** 0039 · **Piano:** `docs/planning/evo-14-extra-quantities.md`
+
+**Perché:** un piatto può contenere più oggetti uguali (per esempio cinque portachiavi) ma essere una sola copia della riga; gli extra fisici devono poter avere una quantità propria. Solo extra di riga; gli extra di lavoro restano invariati.
+
+- [x] **T14.1 Dominio**: `PrintLine.extraQuantities` opzionale; `lineExtras = Σ amount × quantity` per copia, poi × `line.quantity`; `ExtraCostDetail` con `quantity`/`unitAmount`/`amount`; errore `INVALID_EXTRA_QUANTITY`; `ENGINE_VERSION` **1.1.0**.
+- [x] **T14.2 Schema**: `extraQuantities` record opzionale di interi positivi; schema locale **v4** invariato, nessuna migrazione.
+- [x] **T14.3 Stato**: `updateLineExtraQuantity` normalizza a intero ≥ 1 e persiste.
+- [x] **T14.4 UI**: sezione “Extra di riga” con casella, prezzo unitario, campo quantità 1–10000 e subtotale; campo disabilitato se non selezionato; chiavi i18n `line.perUnitExtras`/`line.perUnitExtrasHint`/`line.perCopy`/`line.extraQuantityAria` IT/EN.
+- [x] **T14.5 Test**: dominio (default 1, quantità 5, copie, errore), proprietà di monotonia, schema (retrocompatibilità e quantità non valida), store, E2E `tests/e2e/extras.spec.ts`.
+- [x] **T14.6 Docs**: ADR-0039, piano, `cost-model.md` §5.5 e golden G-22, `data-model.md`, `conventions.md`, `CHANGELOG.md`, `TASKS.md`, `STATUS.md`.
+

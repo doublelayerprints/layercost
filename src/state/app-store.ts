@@ -150,6 +150,7 @@ export interface AppState {
   addLineMaterial: (lineId: string) => void
   removeLineMaterial: (lineId: string, index: number) => void
   toggleLineExtra: (lineId: string, extraId: string) => void
+  updateLineExtraQuantity: (lineId: string, extraId: string, quantity: number) => void
 
   saveDraft: () => {
     quote?: Quote
@@ -620,6 +621,28 @@ export const useAppStore = create<AppState>()((set, get) => {
                   extraIds: line.extraIds.includes(extraId)
                     ? line.extraIds.filter((id) => id !== extraId)
                     : [...line.extraIds, extraId],
+                }
+              : line,
+          ),
+          updatedAt: nowIso(),
+        },
+      }))
+      get().persist()
+    },
+
+    updateLineExtraQuantity: (lineId, extraId, quantity) => {
+      const normalized = Math.max(1, Math.round(quantity))
+      set((state) => ({
+        draft: {
+          ...state.draft,
+          lines: state.draft.lines.map((line) =>
+            line.id === lineId
+              ? {
+                  ...line,
+                  extraQuantities: {
+                    ...line.extraQuantities,
+                    [extraId]: normalized,
+                  },
                 }
               : line,
           ),

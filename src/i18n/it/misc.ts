@@ -145,6 +145,8 @@ export const miscIt = {
   'errors.domain.INVALID_TIME': 'Inserisci il tempo di stampa.',
   'errors.domain.INVALID_TOTAL': 'Il totale da ripartire non è valido.',
   'errors.domain.INVALID_VAT': 'L’aliquota IVA non è valida.',
+  'errors.domain.INVALID_EXTRA_QUANTITY':
+    'La quantità di un extra deve essere un intero almeno pari a 1.',
   'errors.domain.EXTRA_NOT_FOUND': 'Un extra selezionato non esiste più.',
   'errors.domain.MATERIAL_NOT_FOUND': 'Un materiale selezionato non esiste più.',
   'errors.domain.NO_GRAMS': 'Inserisci almeno un grammo di materiale.',

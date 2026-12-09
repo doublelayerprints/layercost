@@ -100,7 +100,7 @@ export const docsEn = {
   'docs.tariffeExtra.p1':
     'In Energy tariffs enter the variable cost per kWh from your bill, including charges and VAT, and the effective date. Do not use the total bill divided by kWh: fixed costs do not change when you print one more piece. Every quote keeps the tariff used in its snapshot.',
   'docs.tariffeExtra.p2':
-    'In Extras add what is added to the print. A “per piece” extra is multiplied by the line quantity; a “per job” extra is applied once to the quote, like shipping. You can archive an extra without deleting it.',
+    'In Extras add what is added to the print. A “per piece” extra has a quantity for each copy of the line and is multiplied by the line quantity; a “per job” extra is applied once to the quote, like shipping. You can archive an extra without deleting it.',
   'docs.tariffeExtra.stepsTitle': 'Examples',
   'docs.tariffeExtra.step1': 'Zip bag or box: per piece.',
   'docs.tariffeExtra.step2': 'Label, magnet or screw: per piece.',

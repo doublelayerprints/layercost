@@ -128,6 +128,7 @@ export const printLineSchema = z.object({
   quantity: integer.positive(),
   finishingSecondsPerUnit: nonNegativeInteger,
   extraIds: z.array(z.string()),
+  extraQuantities: z.record(z.string(), integer.positive()).optional(),
   overrides: lineOverridesSchema,
   discount: discountRuleSchema.optional(),
   color: z.string().regex(HEX_COLOR_PATTERN).optional(),

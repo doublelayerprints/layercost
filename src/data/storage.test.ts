@@ -42,6 +42,21 @@ describe('dati persistiti', () => {
     expect(appDataSchema.safeParse(invalid).success).toBe(false)
   })
 
+  it('accetta la quantità degli extra di riga e rifiuta quantità non positive', () => {
+    const current = createInitialData()
+    current.draft.lines[0]!.extraIds = ['extra-zip-bag']
+    current.draft.lines[0]!.extraQuantities = { 'extra-zip-bag': 5 }
+    expect(appDataSchema.safeParse(current).success).toBe(true)
+
+    const legacy = createInitialData()
+    legacy.draft.lines[0]!.extraIds = ['extra-zip-bag']
+    expect(appDataSchema.safeParse(legacy).success).toBe(true)
+
+    const invalid = structuredClone(current)
+    invalid.draft.lines[0]!.extraQuantities = { 'extra-zip-bag': 0 }
+    expect(appDataSchema.safeParse(invalid).success).toBe(false)
+  })
+
   it('rifiuta uno schema futuro', () => {
     expect(() => migrateAppData({ schemaVersion: 99 })).toThrow()
     expect(() => parseAppData({ schemaVersion: 99 })).toThrow()

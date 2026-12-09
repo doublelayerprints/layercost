@@ -124,6 +124,8 @@ export interface PrintLine {
   quantity: number
   finishingSecondsPerUnit: Seconds
   extraIds: string[]
+  /** Quantity of each per-unit extra for one copy of the line. Missing means 1. */
+  extraQuantities?: Record<string, number>
   overrides: LineOverrides
   /** Discount on the whole line, applied after markup and before the quote discount. */
   discount?: DiscountRule
@@ -161,6 +163,10 @@ export interface MaterialCostDetail {
 export interface ExtraCostDetail {
   extraId: string
   name: string
+  /** Quantity for one copy of the line. Job extras always use 1. */
+  quantity: number
+  unitAmount: MicroEur
+  /** `unitAmount × quantity`: contribution for one copy of the line. */
   amount: MicroEur
 }
 

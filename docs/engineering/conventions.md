@@ -83,7 +83,7 @@ Un task = un commit o una PR piccola. Non fare force push su `main`. Non committ
 ## 9. Versioning
 
 - `package.json`: `1.0.0` per la release stabile.
-- `ENGINE_VERSION`: `0.1.0`; cambiare quando cambiano le formule.
+- `ENGINE_VERSION`: `1.1.0`; cambiare quando cambiano le formule.
 - SemVer:
   - major: schema/risultati incompatibili;
   - minor: nuove funzionalità o formule;

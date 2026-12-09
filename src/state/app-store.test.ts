@@ -100,6 +100,20 @@ describe('app store async', () => {
     expect(saved.config.settings.onboardingComplete).toBe(true)
   })
 
+  it('salva la quantità degli extra di riga', async () => {
+    const lineId = useAppStore.getState().draft.lines[0]!.id
+    useAppStore.getState().toggleLineExtra(lineId, 'extra-zip-bag')
+    useAppStore.getState().updateLineExtraQuantity(lineId, 'extra-zip-bag', 5)
+    await useAppStore.getState().flushPersistence()
+
+    const line = useAppStore.getState().draft.lines[0]
+    expect(line?.extraIds).toContain('extra-zip-bag')
+    expect(line?.extraQuantities?.['extra-zip-bag']).toBe(5)
+
+    const saved = JSON.parse(values.get(STORAGE_KEY) ?? '{}') as AppData
+    expect(saved.draft.lines[0]?.extraQuantities?.['extra-zip-bag']).toBe(5)
+  })
+
   it('esporta tramite il repository asincrono', async () => {
     const exportSpy = vi.spyOn(localRepository, 'export').mockResolvedValue(undefined)
 

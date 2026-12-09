@@ -270,6 +270,11 @@ describe('motore di costo', () => {
     expect(result.directTotal).toBe(9_000_000)
     expect(result.jobLabor).toBe(1_000_000)
     expect(result.jobExtras).toBe(5_000_000)
+    expect(result.jobExtraDetails[0]).toMatchObject({
+      quantity: 1,
+      unitAmount: 5_000_000,
+      amount: 5_000_000,
+    })
     expect(result.jobFixedTotal).toBe(6_000_000)
     expect(result.totalCost).toBe(15_000_000)
     expect(result.lines[0]!.allocatedFixed).toBe(2_666_667)
@@ -280,6 +285,80 @@ describe('motore di costo', () => {
     expect(result.lines[0]!.priceCents).toBe(867)
     expect(result.lines[1]!.priceCents).toBe(1083)
     expect(result.lines[0]!.priceCents + result.lines[1]!.priceCents).toBe(1950)
+  })
+
+  it('moltiplica la quantità degli extra di riga per ogni copia', () => {
+    const config = makeConfig({
+      extras: [
+        makeExtra({
+          id: 'extra-bag',
+          name: 'Sacchetto',
+          amount: eur(0.08),
+          unit: 'perUnit',
+        }),
+      ],
+    })
+    const one = makeLine({ extraIds: ['extra-bag'] })
+    const five = makeLine({
+      extraIds: ['extra-bag'],
+      extraQuantities: { 'extra-bag': 5 },
+    })
+
+    const base = calculateQuote(makeQuote([one]), config)
+    const fiveBags = calculateQuote(makeQuote([five]), config)
+
+    expect(base.lines[0]!.extras).toBe(eur(0.08))
+    expect(fiveBags.lines[0]!.extras).toBe(eur(0.4))
+    expect(fiveBags.lines[0]!.directLineCost - base.lines[0]!.directLineCost).toBe(eur(0.32))
+    expect(fiveBags.lines[0]!.extraDetails[0]).toMatchObject({
+      quantity: 5,
+      unitAmount: eur(0.08),
+      amount: eur(0.4),
+    })
+  })
+
+  it('moltiplica la quantità extra anche per le copie della riga', () => {
+    const config = makeConfig({
+      extras: [
+        makeExtra({
+          id: 'extra-bag',
+          name: 'Sacchetto',
+          amount: eur(0.08),
+          unit: 'perUnit',
+        }),
+      ],
+    })
+    const one = makeLine({ quantity: 3, extraIds: ['extra-bag'] })
+    const five = makeLine({
+      quantity: 3,
+      extraIds: ['extra-bag'],
+      extraQuantities: { 'extra-bag': 5 },
+    })
+
+    const base = calculateQuote(makeQuote([one]), config)
+    const fiveBags = calculateQuote(makeQuote([five]), config)
+
+    expect(fiveBags.lines[0]!.extras).toBe(eur(0.4))
+    expect(fiveBags.lines[0]!.directLineCost - base.lines[0]!.directLineCost).toBe(eur(0.96))
+  })
+
+  it('rifiuta una quantità extra non valida', () => {
+    const config = makeConfig({
+      extras: [
+        makeExtra({
+          id: 'extra-bag',
+          name: 'Sacchetto',
+          amount: eur(0.08),
+          unit: 'perUnit',
+        }),
+      ],
+    })
+    const line = makeLine({
+      extraIds: ['extra-bag'],
+      extraQuantities: { 'extra-bag': 0 },
+    })
+
+    expect(() => calculateQuote(makeQuote([line]), config)).toThrow(/quantità di un extra/i)
   })
 
   it('calcola margine, sconto e IVA', () => {
@@ -457,6 +536,42 @@ describe('proprietà', () => {
         ).total
         expect(doubled).toBe(base * 2)
       }),
+    )
+  })
+
+  it('aumentare la quantità di un extra non diminuisce il costo diretto', () => {
+    const config = makeConfig({
+      extras: [
+        makeExtra({
+          id: 'extra-bag',
+          name: 'Sacchetto',
+          amount: eur(0.08),
+          unit: 'perUnit',
+        }),
+      ],
+    })
+    const directCost = (quantity: number) =>
+      calculateQuote(
+        makeQuote([
+          makeLine({
+            extraIds: ['extra-bag'],
+            extraQuantities: { 'extra-bag': quantity },
+          }),
+        ]),
+        config,
+      ).lines[0]!.directLineCost
+
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 1, max: 100 }),
+        fc.integer({ min: 1, max: 100 }),
+        (first, second) => {
+          const low = Math.min(first, second)
+          const high = Math.max(first, second)
+          expect(directCost(high)).toBeGreaterThanOrEqual(directCost(low))
+          expect(directCost(high) - directCost(low)).toBe(eur(0.08) * (high - low))
+        },
+      ),
     )
   })
 

@@ -69,7 +69,11 @@ export const calculatorIt = {
   'line.gramsAria': 'Grammi materiale {index}',
   'line.removeMaterialAria': 'Rimuovi materiale {index}',
   'line.removeMaterial': 'Rimuovi materiale',
-  'line.perUnitExtras': 'Extra per pezzo',
+  'line.perUnitExtras': 'Extra di riga',
+  'line.perUnitExtrasHint':
+    'La quantità è per ogni copia della riga (piatto). Il costo viene moltiplicato per la Quantità della riga.',
+  'line.perCopy': 'per copia',
+  'line.extraQuantityAria': 'Quantità di {name}',
   'line.discount': 'Sconto sulla stampa',
   'line.discountHint':
     'Si applica al totale della riga, dopo il ricarico e prima dello sconto del preventivo.',

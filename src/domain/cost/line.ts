@@ -46,8 +46,24 @@ function requirePrinter(config: CostConfig, printerId: string): Printer {
   return printer
 }
 
+function resolveExtraQuantity(
+  extraQuantities: Record<string, number> | undefined,
+  extraId: string,
+): number {
+  const quantity = extraQuantities?.[extraId]
+  if (quantity === undefined) return 1
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    throw new DomainError(
+      'INVALID_EXTRA_QUANTITY',
+      'La quantità di un extra deve essere un intero almeno pari a 1.',
+    )
+  }
+  return quantity
+}
+
 function resolveLineExtras(
   extraIds: string[],
+  extraQuantities: Record<string, number> | undefined,
   extras: Extra[],
 ): {
   total: MicroEur
@@ -66,8 +82,16 @@ function resolveLineExtras(
         `L’extra “${extra.name}” è per lavoro e non può essere applicato a una riga.`,
       )
     }
-    total += extra.amount
-    details.push({ extraId: extra.id, name: extra.name, amount: extra.amount })
+    const quantity = resolveExtraQuantity(extraQuantities, extra.id)
+    const amount = asMicroEur(extra.amount * quantity)
+    total += amount
+    details.push({
+      extraId: extra.id,
+      name: extra.name,
+      quantity,
+      unitAmount: extra.amount,
+      amount,
+    })
   }
   return { total: asMicroEur(total), details }
 }
@@ -119,7 +143,7 @@ export function computeLine(
   )
   const wear = calculateWear(printer, seconds)
   const labor = calculateLineLabor(line.finishingSecondsPerUnit, config.settings.laborRatePerHour)
-  const lineExtras = resolveLineExtras(line.extraIds, config.extras)
+  const lineExtras = resolveLineExtras(line.extraIds, line.extraQuantities, config.extras)
   const failureRateBp = resolveFailureRate(line, activeUsages, config.materials, config.settings)
   const failureBase = asMicroEur(
     materialResult.total + energyResult.cost + wear.depreciation + wear.maintenance + labor,

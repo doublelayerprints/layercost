@@ -37,6 +37,12 @@ Le decisioni architetturali di LayerCost. Un ADR accettato non si riscrive: se c
 | 0031 | [Nomi visibili e tag di audit dei preventivi](0031-display-names-and-quote-audit.md)                               |
 | 0032 | [Menu delle select in stile applicazione](0032-app-select.md)                                                      |
 | 0033 | [Catalogo statico di profili stampante](0033-printer-catalog.md)                                                   |
+| 0034 | [Console admin per utenti, spazi e tetti](0034-admin-console.md)                                                   |
+| 0035 | [Indicizzazione inglese della landing `/en`](0035-english-landing-indexing.md)                                     |
+| 0036 | [Seed localizzati](0036-localized-seed-names.md)                                                                   |
+| 0037 | [Recupero password self-service](0037-password-reset-self-service.md)                                              |
+| 0038 | [Rimedi dell'audit di sicurezza](0038-security-audit-remediation.md)                                               |
+| 0039 | [Quantità degli extra fisici per riga](0039-extra-quantities.md)                                                   |
 
 > **EVO-4** (multi-workspace) è **ADR-0028**, **EVO-5** (landing pubblica) è **ADR-0029**, **EVO-6** (documentazione e suggerimenti) è **ADR-0030**, **EVO-7** (nomi visibili e tag attività) è **ADR-0031**. **ADR-0032** (select in stile applicazione) è una rifinitura trasversale post-EVO-7; **ADR-0033** aggiunge il catalogo stampanti, fuori dal piano EVO. **EVO-2** (signup aperto a tetto numerico e tetti per workspace) è **ADR-0027**, che assorbe **EVO-3b** e supersede **ADR-0026**.
 
