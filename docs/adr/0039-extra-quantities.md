@@ -36,5 +36,5 @@ La richiesta riguarda solo gli **extra fisici di riga**. Gli extra di lavoro (`p
 - Con tre copie della riga lo stesso extra vale `€1,20`.
 - I preventivi e le bozze esistenti, senza `extraQuantities`, mantengono gli stessi costi.
 - `cost-model.md`, `data-model.md`, i golden test e la UI documentano il nuovo input.
-- Il budget del JS iniziale passa da 243 KB a **245 KB** gzip: la misura dopo EVO-14 è **243,5 KB** (campi quantità, subtotale e chiavi i18n nel chunk iniziale). Motivazione registrata in ADR-0039 e in `scripts/check-budget.mjs`.
+- Il budget del JS iniziale passa da 243 KB a **245 KB** gzip: la misura dopo EVO-14 è **243,6 KB** (campi quantità, subtotale e chiavi i18n nel chunk iniziale). Motivazione registrata in ADR-0039 e in `scripts/check-budget.mjs`.
 - Nessun dato utente viene cancellato e nessuna migrazione è necessaria.

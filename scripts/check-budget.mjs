@@ -65,7 +65,7 @@ const checks = [
     // 243 KB to keep the same margin as before.
     // EVO-14 (ADR-0039) adds per-line extra quantities: the quantity field and
     // subtotal in the line editor plus the `line.*`/error keys (measured
-    // 243.5 KB). Limit raised to 245 KB with the motivation in ADR-0039.
+    // 243.6 KB). Limit raised to 245 KB with the motivation in ADR-0039.
     limit: 245 * KB,
   },
   {
