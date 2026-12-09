@@ -25,7 +25,7 @@ test('modifica un preventivo salvato e lo blocca dopo invio e completamento', as
   await page.getByRole('button', { name: 'Modifica preventivo' }).click()
   await page.waitForURL(/#\/calculator$/)
   await expect(page.getByText(/Stai modificando/)).toBeVisible()
-  await page.getByLabel('Quantità').fill('2')
+  await page.getByLabel('Quantità', { exact: true }).fill('2')
   await page.getByRole('button', { name: 'Salva modifiche' }).click()
   await page.waitForURL(/#\/quotes\//)
   await expect(page.getByText('Modifiche salvate')).toBeVisible()
